@@ -46,9 +46,23 @@ legend{font-weight:650;margin-bottom:9px;padding:0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:transparent;margin:0;cursor:ew-resize;touch-action:none}
 input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--murekkep);border-radius:2px}
 input[type=range]::-moz-range-track{height:3px;background:var(--murekkep);border-radius:2px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border-radius:50%;background:#fff;border:3px solid var(--murekkep);box-shadow:0 3px 8px #14283a40}
-input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--murekkep);box-shadow:0 3px 8px #14283a40}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-15.5px;border-radius:50%;background:#fff;border:3px solid var(--murekkep);box-shadow:0 3px 8px #14283a40;transition:transform .16s,box-shadow .16s}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--murekkep);box-shadow:0 3px 8px #14283a40;transition:transform .16s,box-shadow .16s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14);box-shadow:0 7px 16px #14283a59}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.14);box-shadow:0 7px 16px #14283a59}
+.sahne:active{cursor:grabbing}
 .tur .ana{max-width:560px;margin:0 auto}
+
+/* iki kontrol sorusu */
+.sorular{justify-content:center}
+.sorular h2{font-size:clamp(31px,8.6vw,44px);line-height:1.04;letter-spacing:-.025em;font-weight:700;margin-bottom:34px}
+.sorular label,.sorular legend{display:block;font-size:19px;font-weight:650;line-height:1.3;margin-bottom:12px}
+.sorular input{width:100%;min-height:58px;border:1.5px solid var(--ara);border-radius:4px;background:#fff;color:inherit;font:inherit;padding:0 16px}
+.sorular input::placeholder{color:var(--ara);opacity:1}
+.sorular input:read-only{background:transparent;border-color:var(--cizgi)}
+.sorular fieldset{margin:34px 0 0;animation:gir .3s ease-out;outline:0}
+.sorular .secenek button{text-align:center}
+.sorular .ana{margin-top:34px}
 
 /* sonuç: altın rengi ilk kez burada görünür */
 body.son{background:#101f2d;color:#eef2f1}
@@ -56,7 +70,7 @@ body.son{background:#101f2d;color:#eef2f1}
 .sonuc h2{font-size:clamp(31px,8.6vw,48px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 .sonuc h2 em{font-style:normal;color:var(--vurgu)}
 .sonuc p{color:#b9c7ce}
-.sonuc .alt{margin:12px 0 24px;font-size:16px}
+.sonuc .alt{margin:10px 0 18px;font-size:16px}
 .kart{background:#eef1ef;color:var(--murekkep);border-radius:6px;padding:20px 18px 16px}
 .ozet{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
 .ozet .et{font-size:15px;font-weight:600}
@@ -71,11 +85,17 @@ body.son{background:#101f2d;color:#eef2f1}
 .satir b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
 .anahtar{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ara);padding-top:10px;border-top:1px solid #ccd5d7}
 .anahtar i{display:inline-block;width:3px;height:13px;background:#c08a12;vertical-align:-2px;margin-right:7px}
+.anahtar i.h{width:13px;height:13px;border-radius:50%;background:none;border:2.5px solid #2b7f86;vertical-align:-2px}
+.kart .topluluk{color:var(--murekkep);font-size:15.5px;margin:-6px 0 16px;line-height:1.4}
+.topluluk small{display:block;font-size:14px;color:var(--ara)}
+.sonuc .ince{font-size:12.5px;font-stretch:88%;text-align:center;margin-top:9px;line-height:1.3}
+[hidden]{display:none!important}
 .anahtar i.n{width:11px;height:11px;border-radius:50%;background:var(--murekkep);vertical-align:-1px}
 .eylem{display:grid;gap:10px;margin:18px 0}
-.sonuc #durum{margin-top:14px;padding:14px 18px;border-radius:4px;background:#1c3345;color:#dfe7ea;font-size:16px;font-weight:600;line-height:1.35}
+.sonuc #durum{margin-top:10px;padding:14px 18px;border-radius:4px;background:#1c3345;color:#dfe7ea;font-size:16px;font-weight:600;line-height:1.35}
 .sonuc #durum.tamam{background:#cfe8d6;color:#123524}
 .sonuc #durum.uyari{background:#f3dfb4;color:#3d2c06}
+.gonder{min-height:56px;border:0;border-radius:4px;background:#eef2f1;color:var(--murekkep);font-weight:650;font-size:18px}
 .ikinci{min-height:52px;border:1.5px solid #6d8494;border-radius:4px;background:transparent;font-weight:600}
 .sonuc .kucuk{font-size:14px;line-height:1.5}
 .sonuc .kucuk+.kucuk{margin-top:8px}

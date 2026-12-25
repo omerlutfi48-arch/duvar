@@ -10,10 +10,10 @@
   const SH = "#12263a"; // güneş gölgesi rengi
 
   function tapinak(w, h) {
-    const st = h * 0.03, ped = h * 0.2, ent = h * 0.11, m = 4;
-    const colT = ped + ent, colB = h - st * 3, d = h * 0.085, k = 6;
+    const st = h * 0.03, kor = h * 0.055, ent = h * 0.13, m = 2;
+    const colT = kor + ent, colB = h - st * 3, d = h * 0.085, k = 6;
     let s = "";
-    for (let i = 0; i < 3; i++) { const ins = (2 - i) * 1.4; s += R(ins, colB + st * i, w - ins * 2, st, ["#eef0ee", "#e2e6e5", "#d3d9da"][i]) + L(ins, colB + st * i, w - ins, colB + st * i, "#1b2c3a", 0.7, 0.6); }
+    for (let i = 0; i < 3; i++) { const ins = (2 - i) * 0.8; s += R(ins, colB + st * i, w - ins * 2, st, ["#eef0ee", "#e2e6e5", "#d3d9da"][i]) + L(ins, colB + st * i, w - ins, colB + st * i, "#1b2c3a", 0.7, 0.6); }
     s += R(m + 3, colT, w - (m + 3) * 2, colB - colT, "#8b9aa3");
     const dw = h * 0.16, dh = (colB - colT) * 0.8;
     s += R(w / 2 - dw / 2, colB - dh, dw, dh, "#34495a") + R(w / 2 - dw / 2, colB - dh, dw * 0.22, dh, "#22364a");
@@ -28,15 +28,13 @@
       s += R(c - d * 0.62, colT, d * 1.24, cap, "#f3f4f1");
     }
     s += R(m + 1, colT, w - (m + 1) * 2, h * 0.05, SH, 'opacity=".28"');
-    s += R(m, ped, w - 2 * m, ent, "#eef0ec") + L(m, ped + ent * 0.48, w - m, ped + ent * 0.48, "#1b2c3a", 0.7, 0.6);
+    s += R(m, kor, w - 2 * m, ent, "#eef0ec") + L(m, kor + ent * 0.48, w - m, kor + ent * 0.48, "#1b2c3a", 0.7, 0.6);
     const tr = 11, tw = h * 0.026, ts = (w - 2 * m - tw) / (tr - 1);
-    for (let i = 0; i < tr; i++) { const x = m + ts * i; s += R(x, ped + 0.4, tw, ent * 0.46, "#b4c0c5"); s += L(x + tw / 2, ped + 0.6, x + tw / 2, ped + ent * 0.44, "#1b2c3a", 0.5, 0.5); }
-    s += box(m, ped, w - 2 * m, ent, 0.8);
-    s += P([[1.5, ped], [w / 2, 0], [w - 1.5, ped]], "#f3f4f1", 'stroke="#1b2c3a" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"');
-    const a = ped * 0.24, sl = (w / 2 - 1.5) / ped;
-    s += P([[1.5 + a * sl * 1.35, ped - a * 0.35], [w / 2, a], [w - 1.5 - a * sl * 1.35, ped - a * 0.35]], "#bcc7cb");
-    s += P([[1.5 + a * sl * 1.35, ped - a * 0.35], [w / 2, a], [w / 2, a * 1.6], [1.5 + a * sl * 2.0, ped - a * 0.35]], SH, 'opacity=".25"');
-    s += `<circle cx="${n(w / 2)}" cy="${n(ped * 0.66)}" r="${n(h * 0.025)}" fill="#eef0ec" stroke="#1b2c3a" stroke-width=".7" vector-effect="non-scaling-stroke"/>`;
+    for (let i = 0; i < tr; i++) { const x = m + ts * i; s += R(x, kor + 0.4, tw, ent * 0.46, "#b4c0c5"); s += L(x + tw / 2, kor + 0.6, x + tw / 2, kor + ent * 0.44, "#1b2c3a", 0.5, 0.5); }
+    s += box(m, kor, w - 2 * m, ent, 0.8);
+    // düz korniş: cephenin üst sınırı, basamaklarla aynı genişlikte. Üçgen alınlık yok, dış çerçeve net bir dikdörtgen.
+    s += R(m, kor, w - 2 * m, h * 0.014, SH, 'opacity=".3"');
+    s += R(0, 0, w, kor, "#f3f4f1") + R(0, kor * 0.62, w, kor * 0.38, "#d3dadb") + L(0, kor * 0.62, w, kor * 0.62, "#1b2c3a", 0.6, 0.5) + box(0, 0, w, kor, 1);
     return s;
   }
 
@@ -144,33 +142,32 @@
     <linearGradient id="gCam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f5869"/><stop offset=".55" stop-color="#6f8c9b"/><stop offset="1" stop-color="#9fb6bf"/></linearGradient>
     <linearGradient id="gKavis"><stop offset="0" stop-color="#8d6a63"/><stop offset=".3" stop-color="#c58f83"/><stop offset="1" stop-color="#7b5751"/></linearGradient>
     <radialGradient id="gYer"><stop offset="0" stop-color="#12263a" stop-opacity=".42"/><stop offset="1" stop-color="#12263a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gDus" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12263a" stop-opacity=".4"/><stop offset="1" stop-color="#12263a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gTon"><stop offset=".55" stop-color="#12263a" stop-opacity="0"/><stop offset="1" stop-color="#12263a" stop-opacity=".2"/></linearGradient>
   </defs>`;
 
-  const insan = (x, y, b) => `<g transform="translate(${n(x)} ${n(y)}) scale(${n(b / 17)})"><path d="M1 0L13 -1.4L14 0Z" fill="#12263a" opacity=".28"/><circle cx="0" cy="-15.4" r="1.55" fill="#12212e"/><path d="M-1.9 -13.2Q0 -14.1 1.9 -13.2L2.5 -7.4L1.7 -7.2L1.9 0H.5L0 -6.4L-1 0H-2.4L-1.6 -7.2L-2.5 -7.6Z" fill="#12212e"/></g>`;
-
-  // insan boyu, 100 birimlik kütle karekökü üzerinden: bina türüne göre gerçekçi ölçek
   window.CEPHELER = [
-    { id: "tapinak", ad: "Sütunlu tapınak", ciz: tapinak, insan: 11 },
-    { id: "villa", ad: "Modern villa", ciz: villa, insan: 15 },
-    { id: "konut", ad: "Konut apartmanı", ciz: konut, insan: 8.5 },
-    { id: "muze", ad: "Müze", ciz: muze, insan: 10 },
-    { id: "avlu", ad: "Kemerli avlu", ciz: avlu, insan: 12 }
+    { id: "tapinak", ad: "Sütunlu tapınak", ciz: tapinak },
+    { id: "villa", ad: "Modern villa", ciz: villa },
+    { id: "konut", ad: "Konut apartmanı", ciz: konut },
+    { id: "muze", ad: "Müze", ciz: muze },
+    { id: "avlu", ad: "Kemerli avlu", ciz: avlu }
   ];
 
   /* Kütle alanı sabit tutulur: oran değişirken bina "büyümez", yalnızca yayvanlaşır veya dikleşir.
      Böylece seçim, daha büyük görünen binaya kaymaz. */
-  window.sahneCiz = function (svg, cephe, oran, W, H) {
-    const u = Math.min((W * 0.86) / Math.sqrt(2.5), H * 0.7) / 100;
-    const w = 100 * Math.sqrt(oran), h = 100 / Math.sqrt(oran);
-    const yer = (H + 100 * u) / 2 - u * 2, x = (W - w * u) / 2, y = yer - h * u, alt = yer + 30, sag = x + w * u + Math.min(14, (W - w * u) / 4);
-    const oc = "#5d7281";
+  // tutus: 0 bırakılmış, 1 parmak üstünde. Gölge genişlik ve yükseklikle kesintisiz değişir; hiçbir oranda durak yoktur.
+  window.sahneCiz = function (svg, cephe, oran, W, H, tutus = 0) {
+    const u = Math.min((W * 0.86) / Math.sqrt(2.5), H * 0.74) / 100;
+    const w = 100 * Math.sqrt(oran), h = 100 / Math.sqrt(oran), gw = w * u, gh = h * u;
+    const yer = (H + 100 * u) / 2, x = (W - gw) / 2, y = yer - gh;
+    const boy = Math.min(gh * (0.13 + 0.05 * tutus), H - yer), kay = boy * 0.9;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = defs +
-      `<ellipse cx="${n(W / 2 + 8)}" cy="${n(yer + 2)}" rx="${n(w * u * 0.57)}" ry="9" fill="url(#gYer)"/>` +
+      `<ellipse cx="${n(W / 2 + kay * 0.5)}" cy="${n(yer + 3)}" rx="${n(gw * 0.6)}" ry="${n(gh * 0.07 + 5 + 4 * tutus)}" fill="url(#gYer)" opacity="${n(0.75 + 0.25 * tutus)}"/>` +
+      P([[x, yer], [x + gw, yer], [x + gw + kay, yer + boy], [x + kay, yer + boy]], "url(#gDus)", `opacity="${n(0.7 + 0.3 * tutus)}"`) +
       `<g transform="translate(${n(x)} ${n(y)}) scale(${n(u)})">${cephe.ciz(w, h)}</g>` +
-      L(0, yer, W, yer, "#1b2c3a", 1.4) + insan(x + w * u * 0.86, yer + 5, cephe.insan * u) +
-      L(x, alt, x + w * u, alt, oc, 1) + L(x, alt - 6, x, alt + 6, oc, 1) + L(x + w * u, alt - 6, x + w * u, alt + 6, oc, 1) +
-      L(x - 4, alt + 4, x + 4, alt - 4, oc, 1.4) + L(x + w * u - 4, alt + 4, x + w * u + 4, alt - 4, oc, 1.4) +
-      L(sag, y, sag, yer, oc, 1) + L(sag - 5, y, sag + 5, y, oc, 1) + L(sag - 4, y + 4, sag + 4, y - 4, oc, 1.4) + L(sag - 4, yer + 4, sag + 4, yer - 4, oc, 1.4);
+      R(x, y, gw, gh, "url(#gTon)", `opacity="${n(0.5 + 0.5 * tutus)}"`) +
+      L(0, yer, W, yer, "#1b2c3a", 1.4);
   };
 })();
