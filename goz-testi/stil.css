@@ -73,11 +73,12 @@ body.son{background:#101f2d;color:#eef2f1}
 .anahtar i{display:inline-block;width:3px;height:13px;background:#c08a12;vertical-align:-2px;margin-right:7px}
 .anahtar i.n{width:11px;height:11px;border-radius:50%;background:var(--murekkep);vertical-align:-1px}
 .eylem{display:grid;gap:10px;margin:18px 0}
-.sonuc .ana{background:var(--vurgu);color:#14202b}
+.sonuc #durum{margin-top:14px;padding:14px 18px;border-radius:4px;background:#1c3345;color:#dfe7ea;font-size:16px;font-weight:600;line-height:1.35}
+.sonuc #durum.tamam{background:#cfe8d6;color:#123524}
+.sonuc #durum.uyari{background:#f3dfb4;color:#3d2c06}
 .ikinci{min-height:52px;border:1.5px solid #6d8494;border-radius:4px;background:transparent;font-weight:600}
 .sonuc .kucuk{font-size:14px;line-height:1.5}
 .sonuc .kucuk+.kucuk{margin-top:8px}
-.kopya{width:100%;margin-top:4px;padding:10px;border-radius:4px;border:1px solid #6d8494;background:#fff;color:#14202b;font:inherit;font-size:15px}
 @media (min-width:900px) and (min-height:600px){.giris{max-width:1120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-content:center}.giris>*{grid-column:1}.giris h1{margin-bottom:26px}.giris .serit{grid-column:2;grid-row:1/span 7;margin:0;max-height:none;height:min(76vh,680px)}}
 @media (max-height:700px){.ekran{padding-top:14px;padding-bottom:14px}.giris h1{font-size:clamp(40px,12.5vw,60px)}.giris .serit{min-height:84px;flex-basis:84px}.tur h2{margin-top:12px}.kol{margin-bottom:8px}fieldset{margin:10px 0}.secenek button{min-height:60px}}
 @media (max-height:520px) and (orientation:landscape){.tur{min-height:320px}.tur .ad{display:none}.tur h2{font-size:20px;margin:8px 0 0}.sahne{min-height:100px}.kol label{display:none}.tur .ana{min-height:46px}}

@@ -3,8 +3,6 @@
 const SUBMIT_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_testi_kaydet";
 // Supabase'in herkese açık (anon) anahtarı; duvar.site ana sayfasındakiyle aynı, gizli değildir. Google Apps Script'te boş bırak.
 const SUBMIT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRueGZsd2RkaHVjdmxlam1vaWhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NjU5OTcsImV4cCI6MjA5MDA0MTk5N30.XFwCgn8lseNGsYDzigmHKDIBBRqByJ9gOpaPRmkT4Vs";
-// Paylaşım metnindeki bağlantı. Boşsa sayfanın kendi adresi kullanılır.
-const SHARE_URL = "https://duvar.site/goz-testi";
 /* =================== */
 
 (function () {
@@ -38,7 +36,7 @@ const SHARE_URL = "https://duvar.site/goz-testi";
     const e = ekran("giris", `
       <h1><span>Gözün</span><span>Oranı</span><span>Yakalıyor mu?</span></h1>
       <div class="serit" aria-hidden="true"><svg></svg></div>
-      <p class="bilgi">Bu 40 saniyelik anonim test, bir mimarlık dersi araştırmasının parçasıdır. İsim veya kişisel veri toplanmaz; anonim istatistikler ders kanallarında (archnb.net, @anb26_27) paylaşılabilir. Katılım gönüllüdür.</p>
+      <p class="bilgi">Bu 40 saniyelik anonim test, bir mimarlık dersi araştırmasının parçasıdır. İsim veya kişisel veri toplanmaz; anonim istatistikler ders kanallarında (archnb.net, @arch.nowbeyond) paylaşılabilir. Katılım gönüllüdür.</p>
       <fieldset role="radiogroup" aria-labelledby="soru"><legend id="soru">Mimarlık öğrencisi veya mimar mısın?</legend>
         <div class="secenek">
           <button type="button" role="radio" aria-checked="false" data-g="mimar"><b>Evet</b><small>Mimarlık / İç Mimarlık</small></button>
@@ -175,36 +173,21 @@ const SHARE_URL = "https://duvar.site/goz-testi";
         ${satir}
         <div class="anahtar"><span><i class="n"></i>Senin seçimin</span><span><i></i>1,618 çizgisi</span></div>
       </div>
-      <div class="eylem"><button type="button" class="ana">Sonucumu Kopyala</button><button type="button" class="ikinci">Testi Tekrar Gör (kayıt olmadan)</button></div>
-      <p class="kucuk">Tek kişinin sonucu miti ne doğrular ne çürütür. Asıl cevap, herkesin seçimleri bir araya gelince çıkacak.</p>
-      <p class="kucuk">Kopyalanan metin sürprizi bozmaz. Sen de henüz oynamamış arkadaşlarına söyleme.</p>
-      <p class="kucuk" id="durum" role="status"></p>`);
+      <p id="durum" role="status"></p>
+      <div class="eylem"><button type="button" class="ikinci">Testi Tekrar Gör (kayıt olmadan)</button></div>
+      <p class="kucuk">Tek kişinin sonucu miti ne doğrular ne çürütür. Asıl cevap, herkesin seçimleri bir araya gelince çıkacak.</p>`);
     const durum = e.querySelector("#durum");
     if (oturum.kayitli) {
       durum.textContent = "Yanıtın kaydediliyor…";
-      kaydet(s).then((d) => { durum.textContent = { tamam: "Yanıtın anonim olarak kaydedildi. Teşekkürler!", yerel: "Yerel test modu: yanıt yalnızca bu cihazda saklandı.", bekliyor: "Bağlantı kurulamadı. Yanıtın bu cihazda duruyor; sayfayı yeniden açınca tekrar gönderilecek.", hata: "Yanıt bu cihaza kaydedilemedi." }[d]; });
+      kaydet(s).then((d) => { durum.className = d === "tamam" ? "tamam" : "uyari"; durum.textContent = { tamam: "✓ Yanıtın anonim olarak kaydedildi. Teşekkürler!", yerel: "Yerel test modu: yanıt yalnızca bu cihazda saklandı.", bekliyor: "Bağlantı kurulamadı. Yanıtın bu cihazda duruyor; sayfayı yeniden açınca tekrar gönderilecek.", hata: "Yanıt bu cihaza kaydedilemedi." }[d]; });
     } else durum.textContent = "Bu tur kaydedilmedi.";
     e.querySelector(".ikinci").addEventListener("click", () => basla(false));
-    const kopya = e.querySelector(".ana");
-    kopya.addEventListener("click", async () => {
-      const yerel = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:";
-      const adres = SHARE_URL || (yerel ? "" : location.origin + location.pathname);
-      const metin = `Gözüm 5 cephede 1 : ${tr(ort)} oranını seçti 👁️📐\nTestin sonunda bir sürpriz var, söylemem 🤫\nSenin gözün nerede duracak? 40 saniye sürüyor${adres ? ":\n" + adres : "."}`;
-      try { await navigator.clipboard.writeText(metin); kopya.textContent = "Kopyalandı, gruba yapıştır"; setTimeout(() => (kopya.textContent = "Sonucumu Kopyala"), 2600); }
-      catch {
-        let k = e.querySelector(".kopya");
-        if (!k) { k = document.createElement("textarea"); k.className = "kopya"; k.rows = 5; k.readOnly = true; k.setAttribute("aria-label", "Paylaşım metni"); kopya.after(k); }
-        k.value = metin; k.focus(); k.select();
-        let oldu = false; try { oldu = document.execCommand("copy"); } catch {}
-        kopya.textContent = oldu ? "Kopyalandı, gruba yapıştır" : "Metni seçip kopyala";
-      }
-    });
   }
 
   /* ---------- Yönetici: ?admin=1 (yalnızca bu cihazdaki kayıtlar) ---------- */
   function yonetici() {
     const v = depo.al("goz_yerel").concat(depo.al("goz_bekleyen"));
-    const e = ekran("giris", `<h2>Bu cihazdaki kayıtlar</h2><p class="not">${v.length} satır, ${new Set(v.map((r) => r.session_id)).size} katılımcı. Google Sheet'e gidenler burada görünmez.</p><div class="eylem"><button type="button" class="ana" ${v.length ? "" : "disabled"}>CSV indir</button></div>`);
+    const e = ekran("giris", `<h2>Bu cihazdaki kayıtlar</h2><p class="not">${v.length} satır, ${new Set(v.map((r) => r.session_id)).size} katılımcı. Supabase'e gidenler burada görünmez.</p><div class="eylem"><button type="button" class="ana" ${v.length ? "" : "disabled"}>CSV indir</button></div>`);
     e.querySelector(".ana").addEventListener("click", () => {
       const csv = "\ufeff" + [KOLON.join(",")].concat(v.map((r) => KOLON.map((k) => r[k]).join(","))).join("\r\n") + "\r\n";
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "oran_testi_yerel.csv"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
