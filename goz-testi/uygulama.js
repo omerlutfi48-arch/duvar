@@ -43,14 +43,15 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
     const e = ekran("giris", `
       <h1><span>Gözün</span><span>Oranı</span><span>Yakalıyor mu?</span></h1>
       <div class="serit" aria-hidden="true"><svg></svg></div>
-      <p class="bilgi">Bir mimarlık dersi araştırması için 40 saniyelik anonim test. İsim veya kişisel veri toplanmaz; toplu sonuçlar archnb.net ve @arch.nowbeyond'da paylaşılabilir. Katılım gönüllüdür.</p>
+      <p class="cagri"><span>5 cephe, 40 saniye.</span> <span>Gözüne en dengeli gelen yerde dur.</span></p>
       <fieldset role="radiogroup" aria-labelledby="soru"><legend id="soru">Mimarlık öğrencisi veya mimar mısın?</legend>
         <div class="secenek">
           <button type="button" role="radio" aria-checked="false" data-g="mimar"><b>Evet</b><small>Mimarlık / İç Mimarlık</small></button>
           <button type="button" role="radio" aria-checked="false" data-g="diger"><b>Hayır</b><small>Diğer</small></button>
         </div></fieldset>
       <button type="button" class="ana" disabled>Teste Başla</button>
-      ${dahaOnce() ? '<p class="not">Bu cihazda test daha önce tamamlandı. Bu tur kaydedilmeyecek.</p>' : ""}`);
+      ${dahaOnce() ? '<p class="not">Bu cihazda test daha önce tamamlandı. Bu tur kaydedilmeyecek.</p>' : ""}
+      <p class="bilgi">Bir mimarlık dersi araştırması için 40 saniyelik anonim test. İsim veya kişisel veri toplanmaz; toplu sonuçlar archnb.net ve @arch.nowbeyond'da paylaşılabilir. Katılım gönüllüdür.</p>`);
     const svg = e.querySelector("svg"), bas = e.querySelector(".ana");
     if (Isik.hazir) canliAcilis(e); else siluet(svg);
     e.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
@@ -309,6 +310,7 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
     const s = oturum.satir, ort = s.reduce((t, r) => t + r.chosen_ratio, 0) / s.length, sap = (ort / PHI - 1) * 100;
     const yuzde = tr(Math.abs(sap), 1);
     const yorum = yuzde === "0,0" ? "1,618 ile neredeyse aynı." : `1,618'den <strong>%${yuzde}</strong> daha ${sap > 0 ? "yayvan" : "dik"}.`;
+    const karakter = Math.abs(sap) <= 3 ? "Gözün klasik dengeye çok yakın." : sap > 3 ? "Yatay ve sakin cepheleri seviyorsun." : "Daha dik ve anıtsal oranları seviyorsun.";
     const px = (v) => 8 + (v - MIN) / (MAX - MIN) * 184;
     const kucuk = s.map((r, i) => `<button type="button" data-i="${i}" aria-pressed="false" aria-label="${ceph(r).ad}: ${tr(r.chosen_ratio)}"><span class="mini"></span><b>${tr(r.chosen_ratio)}</b></button>`).join("");
     const e = ekran("sonuc", `
@@ -316,7 +318,7 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
       <p class="alt">Baştan söylemedik, çünkü bilseydin gözün değil ezberin seçerdi.</p>
       <div class="kart">
         <div class="ozet"><div><div class="et">Senin oranın:</div><div class="buyuk">${tr(ort)}</div></div>
-          <p class="sapma">5 cephenin ortalaması, ${yorum}</p></div>
+          <p class="sapma">5 cephenin ortalaması, ${yorum} <span class="karakter">${karakter}</span></p></div>
         <div class="vitrin"><svg aria-hidden="true"></svg><i class="altin"></i><div class="etiket"><span></span><b></b></div></div>
         <div class="iz"><span class="cad"></span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"></svg></div>
         <div class="kucukler" role="group" aria-label="Seçtiğin cepheler">${kucuk}</div>
