@@ -99,10 +99,10 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
   }
 
   /* ---------- Turlar ---------- */
-  function basla(kayitli, tekrar) {
+  function basla(kayitli) {
     // Başlangıçlar beş eşit dilime dağıtılır: her katılımcı hem dar hem geniş uçtan başlar, ortalama yanlılık sıfırlanır.
     const dilim = karistir([0, 1, 2, 3, 4]).map((d) => MIN + (d + rasgele()) * (MAX - MIN) / TUR);
-    oturum = { id: kimlik(), kayitli, tekrar: !!tekrar, sira: karistir(window.CEPHELER), bas: dilim, satir: [] };
+    oturum = { id: kimlik(), kayitli, sira: karistir(window.CEPHELER), bas: dilim, satir: [] };
     tur(0);
   }
 
@@ -173,38 +173,7 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
         initial_ratio: ilk, chosen_ratio: c, delta_from_phi: yuv(c - PHI, 4), duration_ms: Math.round(performance.now() - t0), screen_width: window.innerWidth
       });
       if (Isik.hazir) bekleyen = requestAnimationFrame(kare); else sahne.classList.add("gec");
-      setTimeout(() => (i + 1 < TUR ? tur(i + 1) : oturum.tekrar ? bitir() : sorular()), 230);
-    });
-  }
-
-  /* ---------- İki kontrol sorusu ---------- */
-  // İkinci soru konuyu ele verdiği için, tahmin kilitlenene kadar görünmez.
-  function sorular() {
-    let bildi = null, tahmin = null;
-    const e = ekran("sorular", `
-      <h2>Son iki kısa soru</h2>
-      <form novalidate>
-        <label for="tahmin">Sence bu test neyi ölçüyordu?</label>
-        <input id="tahmin" type="text" maxlength="120" placeholder="Tahminin varsa yaz (isteğe bağlı)" autocomplete="off" enterkeyhint="next">
-        <fieldset role="radiogroup" aria-labelledby="bilgi" tabindex="-1" hidden></fieldset>
-        <button type="submit" class="ana">Devam</button>
-      </form>`);
-    const kutu = e.querySelector("#tahmin"), alan = e.querySelector("fieldset"), dugme = e.querySelector(".ana");
-    e.querySelector("form").addEventListener("submit", (o) => {
-      o.preventDefault();
-      if (tahmin === null) {
-        tahmin = kutu.value.trim().slice(0, 120); kutu.blur(); kutu.readOnly = true; if (!tahmin) kutu.placeholder = "Tahmin yazılmadı";
-        alan.innerHTML = `<legend id="bilgi">Altın oranı daha önce duymuş muydun?</legend><div class="secenek"><button type="button" role="radio" aria-checked="false" data-b="1"><b>Evet</b></button><button type="button" role="radio" aria-checked="false" data-b="0"><b>Hayır</b></button></div>`;
-        alan.hidden = false; alan.focus({ preventScroll: true });
-        dugme.textContent = "Sonucumu Gör →"; dugme.disabled = true;
-        alan.querySelectorAll("[data-b]").forEach((b) => b.addEventListener("click", () => {
-          bildi = b.dataset.b === "1"; dugme.disabled = false;
-          alan.querySelectorAll("[data-b]").forEach((x) => x.setAttribute("aria-checked", x === b));
-        }));
-      } else if (bildi !== null) {
-        oturum.satir.forEach((r) => { r.guessed_topic = tahmin || null; r.knew_golden_ratio = bildi; });
-        bitir();
-      }
+      setTimeout(() => (i + 1 < TUR ? tur(i + 1) : bitir()), 230);
     });
   }
 
@@ -350,7 +319,7 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
     });
     const gonderDugme = e.querySelector(".gonder");
     gonderDugme.addEventListener("click", () => paylas(gonderDugme));
-    e.querySelector(".ikinci").addEventListener("click", () => basla(false, true));
+    e.querySelector(".ikinci").addEventListener("click", () => basla(false));
   }
 
   /* ---------- Yönetici: ?admin=1 (yalnızca bu cihazdaki kayıtlar) ---------- */
