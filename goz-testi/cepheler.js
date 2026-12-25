@@ -157,10 +157,14 @@
   /* Kütle alanı sabit tutulur: oran değişirken bina "büyümez", yalnızca yayvanlaşır veya dikleşir.
      Böylece seçim, daha büyük görünen binaya kaymaz. */
   // tutus: 0 bırakılmış, 1 parmak üstünde. Gölge genişlik ve yükseklikle kesintisiz değişir; hiçbir oranda durak yoktur.
+  window.olcu = function (oran, W, H) {
+    const b = Math.min((W * 0.95) / Math.sqrt(2.5), H * 0.86), gw = b * Math.sqrt(oran), gh = b / Math.sqrt(oran);
+    return { b, gw, gh, x: (W - gw) / 2, yer: Math.min(H - 12, H * 0.49 + b / 2) };
+  };
   window.sahneCiz = function (svg, cephe, oran, W, H, tutus = 0) {
-    const u = Math.min((W * 0.86) / Math.sqrt(2.5), H * 0.74) / 100;
+    const o = window.olcu(oran, W, H), u = o.b / 100;
     const w = 100 * Math.sqrt(oran), h = 100 / Math.sqrt(oran), gw = w * u, gh = h * u;
-    const yer = (H + 100 * u) / 2, x = (W - gw) / 2, y = yer - gh;
+    const yer = o.yer, x = (W - gw) / 2, y = yer - gh;
     const boy = Math.min(gh * (0.13 + 0.05 * tutus), H - yer), kay = boy * 0.9;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.innerHTML = defs +

@@ -30,6 +30,13 @@ legend{font-weight:650;margin-bottom:9px;padding:0}
 .secenek button[aria-checked=true]{background:#fff;border-color:var(--murekkep);box-shadow:inset 0 0 0 1.5px var(--murekkep)}
 .not{font-size:14px;margin-top:10px;color:var(--ara)}
 
+.fon{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:-1;transition:opacity .5s}
+.isikli .serit svg,.isikli .sahne svg{visibility:hidden}
+.isikli .bilgi,.isikli .not,.isikli .ad,.isikli .kol label,.isikli small{color:#364a59}
+.isikli .secenek button{background:#ffffff80}.isikli .secenek button[aria-checked=true]{background:#fff}
+.isikli .ana:disabled{background:#b9c3c6;color:#3d5261}
+.isikli .adim i:not(.dolu){background:#9fb1ba}
+
 /* tur */
 .tur{height:100vh;height:100dvh;min-height:480px;max-width:900px;user-select:none;-webkit-user-select:none}
 .ust{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -72,21 +79,29 @@ body.son{background:#101f2d;color:#eef2f1}
 .sonuc p{color:#b9c7ce}
 .sonuc .alt{margin:10px 0 18px;font-size:16px}
 .kart{background:#eef1ef;color:var(--murekkep);border-radius:6px;padding:20px 18px 16px}
-.ozet{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.ozet{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:18px;margin-bottom:16px}
 .ozet .et{font-size:15px;font-weight:600}
 .ozet .buyuk{font-size:clamp(66px,20vw,96px);line-height:.88;font-weight:750;font-stretch:80%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:6px}
-.ozet svg{width:44%;max-width:210px;height:auto;flex:none;overflow:visible}
-.kart .sapma{color:var(--murekkep);font-size:17px;font-weight:550;margin:14px 0 16px;line-height:1.35}
-.satir{display:grid;grid-template-columns:62px 1fr 42px;align-items:center;gap:10px;border-top:1px solid #ccd5d7;min-height:58px;padding:5px 0}
-.satir svg{display:block;width:100%;height:46px;overflow:visible}
-.satir .iz{position:relative;padding-top:1px}
-.satir .iz span{font-size:13.5px;font-weight:550;display:block;line-height:1.2}
-.satir .iz svg{height:20px}
-.satir b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.kart .sapma{color:var(--murekkep);font-size:16px;font-weight:550;line-height:1.3}
+.vitrin{position:relative;height:clamp(230px,62vw,330px);margin:0 -18px;overflow:hidden;background:#dfe6e6}
+.vitrin canvas,.vitrin>svg{position:absolute;inset:0;width:100%;height:100%}
+.vitrin canvas~svg{display:none}
+.altin{position:absolute;outline:3px solid #d8990f;box-shadow:0 0 0 4px #fff9}
+.etiket{position:absolute;left:12px;top:10px;padding:5px 10px 6px;border-radius:4px;background:var(--murekkep);color:#fff;font-size:14px;line-height:1.2;display:flex;gap:8px;align-items:baseline}
+.etiket b{font-size:18px;font-variant-numeric:tabular-nums}
+.etiket.phi{background:var(--vurgu);color:var(--murekkep)}
+.iz{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:12px 0 10px}
+.iz .cad{font-size:15px;font-weight:650;min-width:122px}
+.iz svg{display:block;width:100%;height:20px;overflow:visible}
+.kucukler{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.kucukler button{min-width:0;padding:2px 0 6px;border:1.5px solid #ccd5d7;border-radius:4px;background:#fff;text-align:center;transition:border-color .2s}
+.kucukler button[aria-pressed=true]{border-color:var(--murekkep);box-shadow:inset 0 0 0 1px var(--murekkep)}
+.mini{display:block;height:48px}.mini canvas,.mini svg{display:block;width:100%;height:100%;object-fit:contain}
+.kucukler b{font-size:15px;font-variant-numeric:tabular-nums}
 .anahtar{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ara);padding-top:10px;border-top:1px solid #ccd5d7}
 .anahtar i{display:inline-block;width:3px;height:13px;background:#c08a12;vertical-align:-2px;margin-right:7px}
 .anahtar i.h{width:13px;height:13px;border-radius:50%;background:none;border:2.5px solid #2b7f86;vertical-align:-2px}
-.kart .topluluk{color:var(--murekkep);font-size:15.5px;margin:-6px 0 16px;line-height:1.4}
+.kart .topluluk{color:var(--murekkep);font-size:16px;margin:12px 0 0;line-height:1.4}
 .topluluk small{display:block;font-size:14px;color:var(--ara)}
 .sonuc .ince{font-size:12.5px;font-stretch:88%;text-align:center;margin-top:9px;line-height:1.3}
 [hidden]{display:none!important}
