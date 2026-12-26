@@ -51,6 +51,7 @@ const OZET_ENDPOINT = "https://tnxflwddhucvlejmoihj.supabase.co/rest/v1/rpc/goz_
         </div></fieldset>
       <button type="button" class="ana" disabled>Teste Başla</button>
       ${dahaOnce() ? '<p class="not">Bu cihazda test daha önce tamamlandı. Bu tur kaydedilmeyecek.</p>' : ""}
+      <p class="kilit">Araştırma veri seti 114 katılımcı ile kilitlendi. Yine de testi çözebilirsin, yeni yanıtlar kaydedilmeye devam ediyor.</p>
       <p class="bilgi">Bir mimarlık dersi araştırması için 40 saniyelik anonim test. İsim veya kişisel veri toplanmaz; toplu sonuçlar archnb.net ve @arch.nowbeyond'da paylaşılabilir. Katılım gönüllüdür.</p>`);
     const svg = e.querySelector("svg"), bas = e.querySelector(".ana");
     if (Isik.hazir) canliAcilis(e); else siluet(svg);
